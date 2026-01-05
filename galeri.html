@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Destinasi Wisata</title>
+  <link rel="stylesheet" href="style.css">
+   <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(120deg, pink, #fce4ec);
+      color: #333;
+    }
+
+    .banner {
+      min-height: 60vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: linear-gradient(
+          rgba(0,0,0,0.5),
+          rgba(0,0,0,0.5)
+        ),
+        url("foto/foto2.jpg");
+      background-size: cover;
+      background-position: center;
+      color: white;
+      padding: 40px 20px;
+      animation: fadeDown 1s ease;
+    }
+
+    .banner h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+
+    .banner p {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+    }
+
+    #jam {
+      background: rgba(255,255,255,0.2);
+      padding: 10px 20px;
+      border-radius: 20px;
+      backdrop-filter: blur(8px);
+      font-weight: 500;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      background: rgba(0,0,0,0.8);
+      display: flex;
+      justify-content: center;
+      z-index: 100;
+    }
+
+    nav a {
+      color: white;
+      padding: 15px 20px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      background: #00bcd4;
+      border-radius: 20px;
+    }
+
+    .content {
+      max-width: 900px;
+      margin: auto;
+      padding: 50px 20px;
+      animation: fadeUp 1s ease;
+    }
+
+    .content h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 2rem;
+      color: #00796b;
+    }
+
+    .content p {
+      text-align: center;
+      line-height: 1.8;
+      font-size: 1.1rem;
+    }
+
+    footer {
+      background: #111;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+      font-size: 0.9rem;
+    }
+
+    @keyframes fadeDown {
+      from {
+        opacity: 0;
+        transform: translateY(-40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .banner h1 {
+        font-size: 2.2rem;
+      }
+
+      nav {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header class="banner">
+  <h1> <b>Tempat Wisata</b></h1>
+   <div id="jam"></div>
+</header>
+
+<nav>
+  <a href="index.html">Beranda</a>
+  <a href="galeri.html">galeri</a>
+  <a href="rencana.html">Rencana</a>
+  <a href="tentang.html">Tentang</a>
+</nav>
+
+<section class="gallery">
+  <div class="card">
+    <h3><b>Pantai</b></h3>
+    <img src="foto/foto1.jpg" height="240">
+    <p>Tempat liburan dengan pemandangan laut dan pasir putih.</p>
+  </div>
+
+  <div class="card">
+    <h3><b>Gunung</b></h3>
+      <img src="foto/foto2.jpg" height="300">
+    <p>Wisata alam untuk pendakian dan udara segar.</p>
+  </div>
+
+  <div class="card">
+    <h3><b>Kota</b></h3>
+    <img src="foto/foto3.jpg" height="270">
+    <p>Wisata modern dengan budaya dan kuliner.</p>
+  </div>
+</section>
+
+<footer>
+  © 2026 | Nama : Aidil Fithroh | NIM : 251011701041 | Kelas : 01 SIFP 014
+</footer>
+<script>
+    function updateJam() {
+  const now = new Date();
+  const jam = now.toLocaleTimeString();
+  const tanggal = now.toLocaleDateString();
+  document.getElementById("jam").innerHTML =
+    tanggal + " | " + jam;
+}
+
+setInterval(updateJam, 1000);
+updateJam();
+
+</script>
+</body>
+</html>
